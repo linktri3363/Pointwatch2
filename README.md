@@ -6,7 +6,7 @@
 
 A Windower 4 addon for Final Fantasy XI. Shows your XP, merits, job points / CP and Exemplar Points in one text box, with how much you're earning per hour. In Dynamis it also tracks your time limit.
 
-Based on PointWatch by Byrth. Modified by Linktri.
+**Version:** 1.1 · Based on PointWatch by Byrth. Modified by Linktri.
 
 > The same readout is also built into [EnemyBar2](https://github.com/linktri3363/EnemyBar2) (`//eb pw`). You don't need both.
 
@@ -25,6 +25,7 @@ Your settings are saved in `data/settings.xml`, created the first time you load 
 |---|---|
 | `//pw show` / `//pw hide` | Show or hide the text box |
 | `//pw pos <x> <y>` | Move the box (`pos_x` and `pos_y` move it one way) |
+| `//pw font <name>` | Font, e.g. `//pw font Courier New` |
 | `//pw size <n>` | Text size |
 | `//pw color <r> <g> <b>` | Text color, 0-255 each |
 | `//pw alpha <n>` / `//pw transparency <0-1>` | How solid the text is |
@@ -32,8 +33,7 @@ Your settings are saved in `data/settings.xml`, created the first time you load 
 | `//pw bg_alpha <n>` / `//pw bg_transparency <0-1>` | How solid the background is |
 | `//pw pad <n>` | Space around the text |
 | `//pw reset` | Start the counters and rates over |
-
-To change the font, edit it in `data/settings.xml`.
+| `//pw reload` / `//pw unload` | Reload or unload the addon |
 
 ## Changing what it shows
 
@@ -124,7 +124,11 @@ You can use these values:
 
 ## Version history
 
-These are the original PointWatch versions.
+**PointWatch2**
+
+- **1.1**: Fixed `//pw reload` and `//pw unload`, which acted on the original PointWatch. `//pw font` now takes one font name, spaces included.
+
+**Original PointWatch**
 
 - **0.211112**: Added ep.current, ep.rate, and ep.tnml.
 - **0.150811**: Changed job_points from a char to a short.

@@ -15,7 +15,7 @@ require('chat')
 
 _addon.name = 'PointWatch2'
 _addon.author = 'Byrth'
-_addon.version = 1
+_addon.version = '1.1'
 _addon.command = 'pw'
 
 settings = config.load('data\\settings.xml',default_settings)
@@ -177,6 +177,10 @@ end)
 windower.register_event('addon command',function(...)
     local commands = {...}
     local first_cmd = table.remove(commands,1):lower()
+    -- Font names can have spaces (Courier New), so join the words into one name
+    if first_cmd == 'font' and #commands > 1 then
+        commands = {table.concat(commands,' ')}
+    end
     if approved_commands[first_cmd] and #commands >= approved_commands[first_cmd].n then
         local tab = {}
         for i,v in ipairs(commands) do
@@ -190,9 +194,9 @@ windower.register_event('addon command',function(...)
         settings.text_box_settings = box.settings()
         config.save(settings)
     elseif first_cmd == 'reload' then
-        windower.send_command('lua r pointwatch')
+        windower.send_command('lua r '.._addon.name)
     elseif first_cmd == 'unload' then
-        windower.send_command('lua u pointwatch')
+        windower.send_command('lua u '.._addon.name)
     elseif first_cmd == 'reset' then
         initialize()
     elseif first_cmd == 'eval' then
